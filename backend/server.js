@@ -33,7 +33,11 @@ app.use("/api/companies", companyRoutes);
 app.use("/api/applications", applicationRoutes);
 app.use("/api/analytics", analyticsRoutes);
 
-// Health check
+// Health checks & Root
+app.get("/", (req, res) => {
+  res.json({ message: "👋 Welcome to the PlaceIQ Backend API! The server is running successfully." });
+});
+
 app.get("/api/health", (req, res) => {
   res.json({ status: "ok", timestamp: new Date().toISOString() });
 });

@@ -2,6 +2,7 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { Zap, Mail, Lock, Eye, EyeOff, ArrowRight, Github, User, GraduationCap } from "lucide-react";
 
 export default function SignupPage() {
@@ -10,6 +11,36 @@ export default function SignupPage() {
   const [password, setPassword] = useState("");
   const [role, setRole] = useState<"student" | "recruiter">("student");
   const [showPw, setShowPw] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
+  const router = useRouter();
+
+  const handleSignup = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setError("");
+    setLoading(true);
+
+    try {
+      const res = await fetch("http://localhost:5000/api/auth/register", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name, email, password, role }),
+      });
+      const data = await res.json();
+
+      if (!res.ok) {
+        throw new Error(data.error || "Failed to create account");
+      }
+
+      localStorage.setItem("token", data.token);
+      localStorage.setItem("user", JSON.stringify(data.user));
+      router.push("/dashboard");
+    } catch (err: any) {
+      setError(err.message);
+    } finally {
+      setLoading(false);
+    }
+  };
 
   return (
     <div className="min-h-[100dvh] flex flex-col w-full relative" style={{ background: "var(--background)" }}>
@@ -80,7 +111,8 @@ export default function SignupPage() {
         </div>
 
         {/* Form */}
-        <div className="flex flex-col gap-6">
+        <form onSubmit={handleSignup} className="flex flex-col gap-6">
+          {error && <div className="text-red-400 text-sm font-medium text-center bg-red-400/10 py-2 rounded-lg border border-red-400/20">{error}</div>}
           <div className="flex flex-col gap-2">
             <label className="text-sm font-medium" style={{ color: "var(--text-secondary)" }}>Full Name</label>
             <div className="relative">
@@ -105,11 +137,10 @@ export default function SignupPage() {
               </button>
             </div>
           </div>
-        </div>
 
         <div className="flex flex-col gap-6 mt-2">
-          <button className="btn-primary w-full py-4 text-base font-semibold flex items-center justify-center gap-2 shadow-lg shadow-indigo-500/20">
-            Create Account <ArrowRight size={18} />
+          <button type="submit" disabled={loading} className="btn-primary w-full py-4 text-base font-semibold flex items-center justify-center gap-2 shadow-lg shadow-indigo-500/20 disabled:opacity-70 disabled:cursor-not-allowed">
+            {loading ? "Creating..." : "Create Account"} {!loading && <ArrowRight size={18} />}
           </button>
 
           <p className="text-center text-sm" style={{ color: "var(--text-secondary)" }}>
@@ -117,6 +148,7 @@ export default function SignupPage() {
             <Link href="/login" className="font-semibold text-indigo-400 hover:text-indigo-300 transition-colors">Sign in</Link>
           </p>
         </div>
+        </form>
       </motion.div>
       </div>
     </div>
