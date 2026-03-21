@@ -1,16 +1,16 @@
 "use client";
 import dynamic from "next/dynamic";
 import { motion } from "framer-motion";
-import { ArrowRight, Sparkles, TrendingUp } from "lucide-react";
+import { ArrowRight, Sparkles } from "lucide-react";
 import Link from "next/link";
-import StatsSection from "@/components/sections/StatsSection";
-import OpportunitiesSection from "@/components/sections/OpportunitiesSection";
-import CompaniesPreview from "@/components/sections/CompaniesPreview";
-import FeatureHighlights from "@/components/sections/FeatureHighlights";
-import TestimonialsSection from "@/components/sections/TestimonialsSection";
-import Footer from "@/components/layout/Footer";
+import StatsSection from "../components/sections/StatsSection";
+import OpportunitiesSection from "../components/sections/OpportunitiesSection";
+import CompaniesPreview from "../components/sections/CompaniesPreview";
+import FeatureHighlights from "../components/sections/FeatureHighlights";
+import TestimonialsSection from "../components/sections/TestimonialsSection";
+import Footer from "../components/layout/Footer";
 
-const HeroScene = dynamic(() => import("@/components/three/HeroScene"), {
+const HeroScene = dynamic(() => import("../components/three/HeroScene"), {
   ssr: false,
   loading: () => null,
 });
